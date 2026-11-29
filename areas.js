@@ -134,7 +134,7 @@ const AREAS = [
       paras: [
         'More than a hundred Cardiff households board with us, and the reason they give is nearly always the same: they wanted their cat out of the city for the fortnight, not parked in it.',
         'Every pen here is climate-controlled and looks out over fields. On fine days the external storm guards come off and the cattery fills with fresh air, birdsong and the smell of the countryside, so a cat gets the interest of the outdoors without taking its chances.',
-        'We charge per pen per day, from £17 a day for one cat, with no themed-room tiers and no hidden extras. Two cats from the same household share a pen at a shared rate rather than paying twice.',
+        'We charge per pen per day, from £17 a day for one cat, with no themed-room tiers and nothing extra for bedding, food or heating. Two cats from the same household share a pen at a shared rate rather than paying twice.',
       ],
     },
     // Cardiff is the weakest town search (position 12, page two, Search Console
@@ -146,7 +146,7 @@ const AREAS = [
       { q: 'Can I drop my cat off on the way to Cardiff Airport?',
         a: 'Yes. Cardiff Airport is about ten miles from us down the A48 and Five Mile Lane, so you can drop your cat off and carry on to the airport without crossing the city twice. Drop-offs are by appointment, normally between 10am and 4pm.' },
       { q: 'How much does it cost to board a cat near Cardiff with you?',
-        a: 'We charge per pen per day, from £17 a day for one cat, with no themed-room tiers and no hidden extras. Cats from the same household share a pen at a shared rate. The fees page has the full prices.' },
+        a: 'We charge per pen per day, from £17 a day for one cat, with no themed-room tiers and nothing extra for bedding, food or heating. Cats from the same household share a pen at a shared rate. The fees page has the full prices.' },
       { q: 'Do you collect cats from Cardiff?',
         a: 'Often, depending on the day and the distance. Ask about pick-up and drop-off when you enquire and we will tell you what we can do.' },
       { q: 'Can I see the cattery before I book?',
@@ -206,7 +206,7 @@ const AREAS = [
       h2: 'The valleys are not an afterthought here',
       paras: [
         'Plenty of catteries in this corner of south Wales write their pages for Cardiff and Cowbridge and never mention the valleys at all. We think that is a strange way to run one: sixty-five valley households have boarded with us in the last two years alone.',
-        'Everything we offer is the same whichever direction you come from: climate-controlled, purpose-built pens with field views, per-pen pricing from £17 a day, medication given at no extra charge where we can safely give it, and a licensed, insured, inspected cattery behind it.',
+        'Everything we offer is the same whichever direction you come from: climate-controlled, purpose-built pens with field views, per-pen pricing from £17 a day, medication given where we can safely give it (the fees page has the charge), and a licensed, insured, inspected cattery behind it.',
         'If the drive down is the thing putting you off, ask about pick-up and drop-off when you enquire. We can often collect and return, depending on the day and how far it is.',
       ],
     },
@@ -235,7 +235,7 @@ const AREAS = [
       h2: 'Holidays, flights and long stays',
       paras: [
         'A good share of our Vale coast bookings are built around flights, and long stays are ordinary here. Cats who are with us for two or three weeks get the same routine every day, and their owners get an update and photographs while they are away.',
-        'If your cat needs medication, say so when you book: tablets, liquids, topicals and, in most cases, injections are given at no extra charge, and we will confirm anything unusual with your own vet before the stay.',
+        'If your cat needs medication, say so when you book: we give tablets, liquids, topicals and, in most cases, injections, and we will confirm anything unusual with your own vet before the stay. The charge for giving medication is on the fees page.',
         'Vaccinations are checked on arrival, every time, without exception; our accepted-product chart is published on this site so you can check your cat\'s card against it before you set off.',
       ],
     },

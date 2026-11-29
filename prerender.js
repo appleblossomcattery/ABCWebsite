@@ -1533,7 +1533,7 @@ ${a.faq && a.faq.length ? `  <section>
       <li>Purpose-built in 2019 and fully climate-controlled, with sneeze barriers between pens, and pens constructed so cats can scent the fresh air whilst remaining secure indoors behind a safety corridor.</li>
       <li>Rated ${escH(FACTS.rating)} out of 5 from ${escH(FACTS.reviews)} Google reviews, and 5 out of 5 from ${escH(FACTS.yellVotes)} reviews on Yell.</li>
       <li>Charged per pen per day, from £17 a day for one cat; cats from the same household share a pen and a rate.</li>
-      <li>Medication given where we can safely give it, at no extra charge. <a href="/vaccinations/">Vaccinations are checked on arrival, every time</a>.</li>
+      <li>Medication given where we can safely give it; the charge for it is on the <a href="/fees/">fees page</a>. <a href="/vaccinations/">Vaccinations are checked on arrival, every time</a>.</li>
       <li>Members of the Pet Industry Federation, and our <a href="/policies/">full policies and procedures are published</a> for anyone to read before booking.</li>
       <li>Ask about <a href="/pickup/">pick-up and drop-off</a> when you enquire; we can often collect and return, depending on the day and the distance.</li>
     </ul>
