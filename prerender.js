@@ -230,9 +230,7 @@ function stripEmDashes(html) {
     ["for availability \u2014 it", "for availability; it"],
     ["Doors open \u2014 always welcome", "Doors open: always welcome"],
     ["07855 475851 \u2014 we", "07855 475851; we"],
-    ["certificate on arrival \u2014 we", "certificate on arrival; we"],
     ["climate controlled year-round \u2014 kept at a steady", "climate controlled year-round, kept at a steady"],
-    [">Yes \u2014 a local pick-up", ">Yes: a local pick-up"],
     ["welcome by arrangement \u2014 a quick call ahead", "welcome by arrangement; a quick call ahead"],
     ["choice of catteries \u2014 we hope", "choice of catteries, and we hope"],
     ["toilet habits \u2014 so anything untoward", "toilet habits, so anything untoward"],
@@ -869,6 +867,45 @@ async function main() {
   ]) {
     if (base.includes(from)) base = base.split(from).join(to);
     else console.warn(`  payment: "${from.slice(0, 40)}…" not found (left as-is)`);
+  }
+
+  // One set of facts across the design pages, matching the Terms (owner,
+  // 29 Nov 2026). Hours: open 10am–4pm, seven days, by appointment, with
+  // drop-off 1pm–4pm and collection 10am–12 noon inside that. Pick-up and
+  // drop-off: £15 each way within 20 miles, 85p per mile each way beyond (the
+  // FAQ and pick-up page said 85p a mile with a £15 minimum). Vaccinations:
+  // the first-course rule, which the FAQ and Vaccinations page left out.
+  {
+    const card = (big, small) => `>${big}<\\u002Fdiv><div style=\\"font-size:14px;color:#56565A;margin-top:8px\\">${small}<`;
+    let n = 0;
+    const swaps = [
+      ['>Normally 10am – 4pm<', '>Open 10am – 4pm<'],
+      ['>Seven days a week, by prior arrangement<', '>Seven days a week, by appointment<'],
+      ['>We try to keep drop-offs to the afternoon, so we can settle new guests in gently.<',
+        '>Between 1pm and 4pm, so we can settle new guests in gently.<'],
+      ['>We try to keep collections to the morning, so we can clean thoroughly between guests.<',
+        '>Between 10am and 12 noon, so we can clean thoroughly between guests.<'],
+      ['>By appointment, normally 10am–4pm. We try to keep drop-offs to the afternoon and collections to the morning, so we can clean thoroughly between guests.<',
+        '>By appointment, seven days a week: drop-off between 1pm and 4pm, collection between 10am and 12 noon, so we can clean thoroughly between guests.<'],
+      ['>Drop-off and collection by appointment, normally 10am–4pm. Please call ahead so we can show you around properly.<',
+        '>Open 10am–4pm, seven days a week, by appointment: drop-off 1pm–4pm, collection 10am–12 noon. Please call ahead so we can show you around properly.<'],
+      ['>By appointment, normally 10am–4pm, seven days a week. We prefer afternoon drop-offs and morning collections, so we can settle new guests gently and clean thoroughly between stays.<',
+        '>Open 10am–4pm, seven days a week, by appointment. Drop-off is between 1pm and 4pm and collection between 10am and 12 noon, so we can settle new guests in the afternoon and clean between guests in the morning.<'],
+      [">Yes — a local pick-up and drop-off service at £0.85 per mile (minimum £15 each way), calculated from the cattery. Handy if you're heading straight to the airport.<",
+        ">Yes: a local pick-up and drop-off service at £15 each way within 20 miles of the cattery, and 85p per mile each way beyond that. Handy if you're heading straight to the airport.<"],
+      ['£15 each way within 20 miles, then 85p per mile.', '£15 each way within 20 miles, and 85p per mile each way beyond that.'],
+      [card('85p', 'per mile, each way'), card('£15', 'each way, within 20 miles')],
+      [card('£15', 'minimum charge, each way'), card('85p', 'per mile each way, beyond 20 miles')],
+      ['>Cats must be vaccinated against cat flu and feline enteritis, given at least 14 days before boarding. Please bring an up-to-date vaccination certificate on arrival — we',
+        '>Cats must be vaccinated against cat flu and feline enteritis: a booster at least 14 days before arrival, or the second injection of a first course at least 4 weeks before. Please bring an up-to-date vaccination certificate on arrival; we'],
+      ['with vaccinations administered at least 14 days prior to boarding. <strong',
+        'with a booster given at least 14 days before arrival, or the second injection of a first course at least 4 weeks before. <strong'],
+    ];
+    for (const [from, to] of swaps) {
+      if (base.includes(from)) { base = base.split(from).join(to); n++; }
+      else console.warn(`  facts: "${from.slice(0, 50)}…" not found (left as-is)`);
+    }
+    console.log(`  facts: ${n}/${swaps.length} hours, transport and vaccination rewrites applied`);
   }
 
   // Lift Fees and FAQ into the top navigation and out of the Services dropdown.

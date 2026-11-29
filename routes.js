@@ -67,7 +67,7 @@ const ROUTES = [
     path: '/hours/',
     title: 'Opening Hours & Drop-Off Times | Apple Blossom Cattery',
     description:
-      'Drop-offs, collections and viewings by appointment, normally 10am–4pm, seven days a week, so every cat gets our full attention. Call or WhatsApp 07855 475851 to book a time.',
+      'Open 10am–4pm, seven days a week, by appointment: drop-offs 1pm–4pm, collections 10am–12 noon, so every cat gets our full attention. Call or WhatsApp 07855 475851.',
   },
   {
     hash: '#/vaccinations',
