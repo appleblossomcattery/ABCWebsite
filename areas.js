@@ -144,7 +144,7 @@ const AREAS = [
       { q: 'How far is the cattery from Cardiff?',
         a: 'About thirteen miles west of the city, immediately off Junction 34 of the M4. From Llandaff, Radyr, Fairwater or Ely it is about twenty minutes; from Canton, Cathays, Roath and the centre allow twenty-five to thirty.' },
       { q: 'Can I drop my cat off on the way to Cardiff Airport?',
-        a: 'Yes. Cardiff Airport is about ten miles from us down the A48 and Five Mile Lane, so you can drop your cat off and carry on to the airport without crossing the city twice. Drop-offs are by appointment, normally between 10am and 4pm.' },
+        a: 'Yes. Cardiff Airport is about ten miles from us down the A48 and Five Mile Lane, so you can drop your cat off and carry on to the airport without crossing the city twice. Drop-offs are by appointment, between 1pm and 4pm.' },
       { q: 'How much does it cost to board a cat near Cardiff with you?',
         a: 'We charge per pen per day, from £17 a day for one cat, with no themed-room tiers and nothing extra for bedding, food or heating. Cats from the same household share a pen at a shared rate. The fees page has the full prices.' },
       { q: 'Do you collect cats from Cardiff?',
