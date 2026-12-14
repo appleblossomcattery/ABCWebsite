@@ -136,3 +136,12 @@ worth optimising to MP4/WebP someday, but out of scope here.
 `POST {CATBOOKER_API_URL}` with `Authorization: Bearer {PEN_CHECK_SECRET}` (also sent as
 `X-Pen-Check-Secret`), body `{ "start", "end", "cats" }`; response
 `{ "possible": bool, "options": [...], "moves": [...] }`. See README "CatBooker integration".
+
+---
+
+## Dates on the enquiry form (14 Dec 2026)
+
+The Arrival and Departure boxes now carry `min` (today) and `max` (two years from today), and `submit` refuses, with the red line under the box: a date already passed, a date more than two years away (a mistyped year such as 2206), a year that is not four digits, and a departure on or before the arrival. CatBooker's `/api/pen-check` holds the same rule (it answers 400 with `code` `past` or `far` and a plain sentence), so an older cached page or a script cannot get a bad year in as a real request; `send-enquiry.js` tells the cattery's email why and still records the enquiry.
+
+The form lives in `index.html`, which the design tool regenerates. The change is the `dateLimits` method, the `minDate`/`maxDate` props and the checks at the top of `submit`; if the design is re-exported, ask for them to be carried over.
+

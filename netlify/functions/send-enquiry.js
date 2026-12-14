@@ -173,6 +173,12 @@ async function penCheck(input) {
       // CATBOOKER" here would send staff hunting for a record that exists.
       const msg = String((data && data.error) || '');
       if (res.status === 400 && /date|start|end|range/i.test(msg)) {
+        // CatBooker (14 Dec 2026) also refuses dates in the past or over two years
+        // ahead, in plain words: a mistyped year. Say so to staff, and hand the
+        // sentence back so the form can show it.
+        if (data && (data.code === 'past' || data.code === 'far')) {
+          return { possible: null, error: true, recorded: true, dateProblem: msg, why: 'the dates look mistyped (' + msg + ') so availability was not checked; the enquiry is recorded, check the real dates with the enquirer' };
+        }
         return { possible: null, error: true, recorded: true, why: 'no usable dates were given, so availability could not be checked' };
       }
       // Carry the reason out. A 401 (wrong secret), a 500 and a dead host used
@@ -395,7 +401,7 @@ exports.handler = async (event) => {
     // Nearby dates reach the enquirer only when their own dates are full: dates
     // and nothing else \u2014 no pens, no moves, no reasons.
     const alternatives = (available === 'unavailable' && pen && pen.alternatives) ? pen.alternatives.map(function (a) { return { start: a.start, end: a.end, label: a.label }; }) : [];
-    return { statusCode: 200, headers, body: JSON.stringify({ ok: true, id: res1.data && res1.data.id, ack: ackOk, available: available, alternatives: alternatives }) };
+    return { statusCode: 200, headers, body: JSON.stringify({ ok: true, id: res1.data && res1.data.id, ack: ackOk, available: available, alternatives: alternatives, dateProblem: (pen && pen.dateProblem) || undefined }) };
   } catch (err) {
     return { statusCode: 502, headers, body: JSON.stringify({ error: 'Send error', detail: String(err) }) };
   }
