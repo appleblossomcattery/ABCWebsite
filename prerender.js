@@ -872,8 +872,10 @@ async function main() {
   // One set of facts across the design pages, matching the Terms (owner,
   // 29 Nov 2026). Hours: open 10am–4pm, seven days, by appointment, with
   // drop-off 1pm–4pm and collection 10am–12 noon inside that. Pick-up and
-  // drop-off: £15 each way within 20 miles, 85p per mile each way beyond (the
-  // FAQ and pick-up page said 85p a mile with a £15 minimum). Vaccinations:
+  // drop-off: £15 each way within 20 miles, then 85p for each mile beyond 20, each
+  // way (owner, 14 Dec 2026: the 85p is on the excess miles only, so 30 miles is
+  // £15 + 10 x 85p = £23.50; the FAQ and pick-up page said 85p a mile with a £15
+  // minimum). Vaccinations:
   // the first-course rule, which the FAQ and Vaccinations page left out.
   {
     const card = (big, small) => `>${big}<\\u002Fdiv><div style=\\"font-size:14px;color:#56565A;margin-top:8px\\">${small}<`;
@@ -892,10 +894,10 @@ async function main() {
       ['>By appointment, normally 10am–4pm, seven days a week. We prefer afternoon drop-offs and morning collections, so we can settle new guests gently and clean thoroughly between stays.<',
         '>Open 10am–4pm, seven days a week, by appointment. Drop-off is between 1pm and 4pm and collection between 10am and 12 noon, so we can settle new guests in the afternoon and clean between guests in the morning.<'],
       [">Yes — a local pick-up and drop-off service at £0.85 per mile (minimum £15 each way), calculated from the cattery. Handy if you're heading straight to the airport.<",
-        ">Yes: a local pick-up and drop-off service at £15 each way within 20 miles of the cattery, and 85p per mile each way beyond that. Handy if you're heading straight to the airport.<"],
-      ['£15 each way within 20 miles, then 85p per mile.', '£15 each way within 20 miles, and 85p per mile each way beyond that.'],
+        ">Yes: a local pick-up and drop-off service at £15 each way within 20 miles of the cattery, then 85p for each mile beyond 20, each way. Handy if you're heading straight to the airport.<"],
+      ['£15 each way within 20 miles, then 85p per mile.', '£15 each way within 20 miles, then 85p for each mile beyond 20.'],
       [card('85p', 'per mile, each way'), card('£15', 'each way, within 20 miles')],
-      [card('£15', 'minimum charge, each way'), card('85p', 'per mile each way, beyond 20 miles')],
+      [card('£15', 'minimum charge, each way'), card('85p', 'for each mile beyond 20, each way')],
       ['>Cats must be vaccinated against cat flu and feline enteritis, given at least 14 days before boarding. Please bring an up-to-date vaccination certificate on arrival — we',
         '>Cats must be vaccinated against cat flu and feline enteritis: a booster at least 14 days before arrival, or the second injection of a first course at least 4 weeks before. Please bring an up-to-date vaccination certificate on arrival; we'],
       ['with vaccinations administered at least 14 days prior to boarding. <strong',
