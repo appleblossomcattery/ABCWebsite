@@ -238,7 +238,6 @@ function stripEmDashes(html) {
     ["feed your cat \u2014 and can you bring", "feed your cat, and can you bring"],
     ["climate-controlled environment \u2014 your cat will be safe", "climate-controlled environment: your cat will be safe"],
     ["in good hands \u2014 but don", "in good hands, but don"],
-    ["personal site visit \u2014 where you sign", "personal site visit, where you sign"],
     ["after which \u2014 if no further bookings have been received \u2014 it will be deleted", "after which, if no further bookings have been received, it will be deleted"],
     ["two-pen suites \u2014 the roomiest accommodation we offer.", "two-pen suites, the roomiest accommodation we offer."],
     ["secure indoors \u2014 with a metre-wide safety corridor", "secure indoors, with a metre-wide safety corridor"],
@@ -921,6 +920,21 @@ async function main() {
       // not where a complaint goes.
       ['>If you wish to raise a complaint about how we have handled your information, you have the right to lodge a complaint with the supervisory authority:<',
         '>If you wish to raise a complaint about how we have handled your personal data, please contact us first so we can put it right. You also have the right to complain to the supervisory authority:<'],
+      // Owner, 22 Dec 2026: there is no manual record card and no register to
+      // sign; every record is in CatBooker (Policies 2026.3 says the same).
+      ['telephone, and personal site visit \u2014 where you sign the register acknowledging the information is correct.<',
+        'telephone, and in person at the cattery, where we check your details with you when you book in.<'],
+      ['>Your personal data is transposed onto a manual record card and held electronically in our computer system. ',
+        '>Your personal data is held electronically in CatBooker, our booking system; we do not keep manual record cards. '],
+      // Owner, 22 Dec 2026: the Fees page carries every price in the Terms. It
+      // left out the two-pen suites (Terms 2.3), the date-change fee (2.7) and
+      // worming (5.2), while the area pages send people to it for "the full prices".
+      ['no extra charges for bedding, food or heating. Administration of medication',
+        'no extra charges for bedding, food or heating. Our interconnected two-pen suites are £60 per day. Administration of medication'],
+      ['7 days or fewer, or non-arrival: 100% (including arrival and departure days).<',
+        '7 days or fewer, or non-arrival: 100% (including arrival and departure days). A change of dates made more than 14 days before arrival may carry a £5 administration fee.<'],
+      ['customers agree that we may apply flea treatment to contain the outbreak.<',
+        'customers agree that we may apply flea treatment to contain the outbreak. Worming, if it is needed, is £10.<'],
       ['Tel: 0303 123 1113 · Fax: 01625 524 510<br>Email: <a href=\\"mailto:registration@ico.org.uk\\" style=\\"font-weight:600\\">registration@ico.org.uk<\\u002Fa> · Web: <a',
         'Tel: 0303 123 1113 · Web: <a'],
       [`<div>\\n            <h2 style=\\"font-family:'Quicksand',sans-serif;font-weight:700;font-size:19px;color:#46474A;margin:0 0 10px\\">Lodging a complaint<`,
@@ -930,7 +944,7 @@ async function main() {
       if (base.includes(from)) { base = base.split(from).join(to); n++; }
       else console.warn(`  facts: "${from.slice(0, 50)}…" not found (left as-is)`);
     }
-    console.log(`  facts: ${n}/${swaps.length} hours, transport, vaccination, medication and privacy rewrites applied`);
+    console.log(`  facts: ${n}/${swaps.length} hours, transport, vaccination, medication, fees and privacy rewrites applied`);
   }
 
   // Lift Fees and FAQ into the top navigation and out of the Services dropdown.
