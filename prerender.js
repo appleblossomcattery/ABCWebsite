@@ -898,16 +898,39 @@ async function main() {
       ['£15 each way within 20 miles, then 85p per mile.', '£15 each way within 20 miles, then 85p for each mile beyond 20.'],
       [card('85p', 'per mile, each way'), card('£15', 'each way, within 20 miles')],
       [card('£15', 'minimum charge, each way'), card('85p', 'for each mile beyond 20, each way')],
-      ['>Cats must be vaccinated against cat flu and feline enteritis, given at least 14 days before boarding. Please bring an up-to-date vaccination certificate on arrival — we',
-        '>Cats must be vaccinated against cat flu and feline enteritis: a booster at least 14 days before arrival, or the second injection of a first course at least 4 weeks before. Please bring an up-to-date vaccination certificate on arrival; we'],
+      ['>Cats must be vaccinated against cat flu and feline enteritis, given at least 14 days before boarding. Please bring an up-to-date vaccination certificate on arrival — we\'ll keep it safely on file for the stay.<',
+        '>Cats must be vaccinated against cat flu and feline enteritis: a booster at least 14 days before arrival, or the second injection of a first course at least 4 weeks before. Please bring an up-to-date vaccination certificate on arrival; we photograph it into your cat\'s record and hand it straight back.<'],
       ['with vaccinations administered at least 14 days prior to boarding. <strong',
         'with a booster given at least 14 days before arrival, or the second injection of a first course at least 4 weeks before. <strong'],
+      // Second pass (owner, 22 Dec 2026: "check the website for consistency").
+      // The vaccination card is photographed and handed back (Terms 5.1, SOP 02
+      // step 2.2), not kept for the stay; medication is £2, or £4 for inhalers
+      // and injections, by type and not by frequency (Terms, SOP 12 step 5.3);
+      // and we do have single pens (Boarding page), so "all our pens are large
+      // double or family pens" was wrong.
+      [">An up-to-date vaccination certificate must be produced on arrival and will be retained by us for the duration of your cat's stay.<",
+        ">An up-to-date vaccination certificate must be produced on arrival. We photograph it into your cat's record and hand it straight back.<"],
+      ['for a modest charge of £2 to £4 per cat per day, depending on the type of medication and the frequency of administration.<',
+        'for a modest charge of £2 per cat per day, or £4 per cat per day for inhalers and injections.<'],
+      ['including injections such as insulin, at £2–£4 per cat per day. Please',
+        'including injections such as insulin, at £2 per cat per day, or £4 for inhalers and injections. Please'],
+      ['All our pens are large double or family pens designed around what cats actually want.<',
+        'Our pens, whether single, double or family, are all designed around what cats actually want.<'],
+      // Privacy page: the same notice as the Policies manual (the master). The
+      // ICO fax line is long dead and registration@ is its fee-paying address,
+      // not where a complaint goes.
+      ['>If you wish to raise a complaint about how we have handled your information, you have the right to lodge a complaint with the supervisory authority:<',
+        '>If you wish to raise a complaint about how we have handled your personal data, please contact us first so we can put it right. You also have the right to complain to the supervisory authority:<'],
+      ['Tel: 0303 123 1113 · Fax: 01625 524 510<br>Email: <a href=\\"mailto:registration@ico.org.uk\\" style=\\"font-weight:600\\">registration@ico.org.uk<\\u002Fa> · Web: <a',
+        'Tel: 0303 123 1113 · Web: <a'],
+      [`<div>\\n            <h2 style=\\"font-family:'Quicksand',sans-serif;font-weight:700;font-size:19px;color:#46474A;margin:0 0 10px\\">Lodging a complaint<`,
+        `<div>\\n            <h2 style=\\"font-family:'Quicksand',sans-serif;font-weight:700;font-size:19px;color:#46474A;margin:0 0 10px\\">Photographs<\\u002Fh2>\\n            <p style=\\"margin:0;font-size:15px;line-height:1.65;color:#56565A\\">We may take photographs of cats for social media or promotional purposes. If you would prefer we did not photograph your cat, please tell us at booking or at check-in and we will note it on your record.<\\u002Fp>\\n          <\\u002Fdiv>\\n          <div>\\n            <h2 style=\\"font-family:'Quicksand',sans-serif;font-weight:700;font-size:19px;color:#46474A;margin:0 0 10px\\">Lodging a complaint<`],
     ];
     for (const [from, to] of swaps) {
       if (base.includes(from)) { base = base.split(from).join(to); n++; }
       else console.warn(`  facts: "${from.slice(0, 50)}…" not found (left as-is)`);
     }
-    console.log(`  facts: ${n}/${swaps.length} hours, transport and vaccination rewrites applied`);
+    console.log(`  facts: ${n}/${swaps.length} hours, transport, vaccination, medication and privacy rewrites applied`);
   }
 
   // Lift Fees and FAQ into the top navigation and out of the Services dropdown.
