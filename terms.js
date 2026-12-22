@@ -13,7 +13,10 @@ const fs = require('fs');
 const path = require('path');
 
 const TERMS_API = 'https://catbooker.netlify.app/api/terms';
-const TERMS_PDF = 'https://catbooker.netlify.app/api/terms.pdf';
+// NB not /api/terms.pdf: that path answers 200 with the JSON edition, so the
+// "Download the terms as a PDF" link was handing people a JSON file (found
+// 22 Dec 2026). ?format=pdf is the one that returns application/pdf.
+const TERMS_PDF = 'https://catbooker.netlify.app/api/terms?format=pdf';
 const SNAPSHOT = path.join(__dirname, 'terms-current.json');
 
 const valid = (t) => t && /^\d{4}$/.test(t.edition) && typeof t.html === 'string' && t.html.length > 1000 && /^\d{4}-\d{2}-\d{2}$/.test(t.from);
